@@ -55,6 +55,8 @@ function _jj_prompt_fetch --description 'Fetch jj prompt info asynchronously'
         if test -n "$remote_status"
             set right "$right $magenta$remote_status$normal"
         end
+    else
+        set right 'no first-parent bookmark'
     end
 
     set --local flags (string trim -- (string replace -ra '\s+' ' ' -- $jj_info[3]))
