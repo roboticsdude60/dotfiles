@@ -79,6 +79,7 @@ abbr -a jjbt 'jj bookmark track'
 abbr -a jjba 'jj bookmark advance'
 abbr -a jjbat --set-cursor=% 'jj bookmark advance --to @%'
 # git remotes
+abbr -a jjgc 'jj git clone'
 abbr -a jjgf 'jj git fetch'
 abbr -a jjgfart 'jj git fetch && jj rebase --onto \'trunk()\''
 abbr -a jjgp 'jj git push'
