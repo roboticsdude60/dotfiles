@@ -23,9 +23,10 @@ if status is-interactive
     end
     source $cache/zoxide.fish
 
-	# `mise activate fish | source` seems redundant when installed with homebrew
-	# because of /opt/homebrew/share/fish/vendor_conf.d/mise-activate.fish
-	#mise activate fish | source
+    # On macOS, Homebrew automagically activates mise via /opt/homebrew/share/fish/vendor_conf.d/mise-activate.fish.
+    {{ if eq .chezmoi.os "linux" }}
+    mise activate fish | source
+    {{ end }}
 else
 	# Fallback for scripts and IDEs (non interactive)
     mise activate fish --shims | source
